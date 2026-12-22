@@ -1,0 +1,13 @@
+[project]
+name = "pokevaleur-analytics"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

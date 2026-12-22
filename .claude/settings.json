@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv run pytest*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)"
+    ],
+    "ask": [
+      "Bash(git commit*)",
+      "Bash(git push*)",
+      "Bash(uv add*)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Edit(~/Documents/Projets/PokeValeurAnalytics-data/archive/**)",
+      "Edit(~/Documents/Projets/PokeValeurAnalytics-data/manual/**)"
+    ]
+  }
+}

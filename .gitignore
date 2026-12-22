@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Data and secrets: never in this public repository (see tests/test_public_repo.py)
+*.parquet
+*.duckdb
+.env
+.env.*
+
+# Local settings
+.claude/settings.local.json
+.DS_Store
