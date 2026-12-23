@@ -17,5 +17,19 @@
       "Edit(~/Documents/Projets/PokeValeurAnalytics-data/archive/**)",
       "Edit(~/Documents/Projets/PokeValeurAnalytics-data/manual/**)"
     ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && uv run pytest -q >&2 || exit 2",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
   }
 }
