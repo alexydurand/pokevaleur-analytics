@@ -25,4 +25,5 @@ Le cahier des charges fait foi. En cas de doute ou de contradiction, pose la que
 
 ## Commandes
 
-- `uv run pytest` : lance les tests
+- `uv run pytest` : lance les tests (un hook le fait aussi après chaque fichier modifié)
+- `collect.py` tourne sur GitHub, dans le dépôt privé : Actions > Collect

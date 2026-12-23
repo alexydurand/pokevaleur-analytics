@@ -1,6 +1,6 @@
 # PokéValeur Analytics : cahier des charges
 
-Version du 22/12/2026, validée, complétée le 23/12/2026 (page Qualité, règle 4, étape 2). Les chiffres marqués ✓ ont été vérifiés le 22/12.
+Version du 22/12/2026, validée, complétée le 23/12/2026 (page Qualité, règle 4, étape 2, faits mesurés pour la collecte). Les chiffres marqués ✓ ont été vérifiés le 22/12.
 
 ## 1. But
 
@@ -30,21 +30,21 @@ Archiver chaque nuit les prix Cardmarket de tous les produits Pokémon, en faire
 
 | Source | Contenu | À savoir |
 | --- | --- | --- |
-| Cardmarket, fichier des prix | 81 950 produits par jour ✓ | Un fichier par nuit, vers 01 h 45 UTC. Aucun historique : un jour non archivé est perdu |
-| Cardmarket, catalogues | 76 636 cartes et 5 316 scellés ✓ | Donne le numéro du set, pas son nom |
+| Cardmarket, fichier des prix | 81 950 produits par jour ✓ | Un fichier vers 01 h 45 UTC, mais pas toutes les nuits. Aucun historique : un jour non archivé est perdu |
+| Cardmarket, catalogues | 76 636 cartes et 5 316 scellés ✓ | Donne le numéro du set, pas son nom. Mis à jour vers 09 h 42 UTC le 22/12, donc après les prix |
 | TCGdex | Nom des sets en français | Relie un set à son numéro Cardmarket par ses cartes : 23 sets sur 24 retrouvés dans un essai ✓ |
 | Sauvegarde de PokéValeur | Ma collection | Étape 5 seulement |
 
 - Les cartes ont des moyennes sur 1, 7 et 30 jours. **Le scellé n'en a aucune** ✓ : son évolution ne viendra que de mon archive.
 - Une carte FR et sa version EN ont le même prix chez Cardmarket. L'état des cartes n'est pas pris en compte.
-- Certains jours peuvent manquer (week-ends ?) : à observer, jamais à inventer.
+- **Cardmarket ne publie pas tous les jours :** 11 jours jamais vus sur 40 dans l'historique de PokéValeur, du 13/11 au 22/12/2026, semaine et week-end (une seule lecture par jour, donc à confirmer). Un jour absent n'est jamais inventé.
 
 ## 5. Architecture
 
 ```text
 Cardmarket, TCGdex
-   -> collecte (Python, chaque nuit)
-   -> archive brute : un fichier Parquet par jour, jamais modifié
+   -> collecte (Python, 4 lancements par jour)
+   -> archive brute : un fichier Parquet par jour et par fichier Cardmarket, jamais modifié
    -> base DuckDB, reconstruite par dbt : tables propres, puis indicateurs
    -> petits fichiers JSON d'indicateurs
    -> site web
@@ -53,9 +53,9 @@ Cardmarket, TCGdex
 | Rôle | Outil | Pourquoi |
 | --- | --- | --- |
 | Collecte | Python, avec uv | Déjà pratiqué, langage courant en data engineering |
-| Stockage | Fichiers Parquet | Environ 1 Mo par jour (à mesurer). Trop de lignes pour l'offre gratuite de Supabase : 30 millions par an |
+| Stockage | Fichiers Parquet | 1,8 Mo par jour, mesuré le 22/12 : 1,1 pour les prix, 0,7 pour les catalogues. Trop de lignes pour l'offre gratuite de Supabase : 30 millions par an |
 | Base et SQL | DuckDB et dbt | Gratuits, open source ; dbt teste et documente chaque table |
-| Automatisation | GitHub Actions | Gratuit, déjà utilisé dans PokéValeur |
+| Automatisation | GitHub Actions | Gratuit, déjà utilisé dans PokéValeur. Ses lancements partent avec 6 à 22 h de retard, d'où 4 lancements par jour |
 | Site | Vite, TypeScript, Chart.js sur Cloudflare Pages | Déjà utilisés dans PokéValeur |
 
 **Deux dépôts GitHub :** le code est public, pour les recruteurs ; les données et la tâche de nuit sont dans un dépôt privé. Le dépôt public ne contient donc ni donnée brute ni secret.
