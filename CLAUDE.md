@@ -5,6 +5,7 @@ Archive chaque nuit les prix Cardmarket des produits Pokémon, en fait une base 
 Le cahier des charges fait foi. En cas de doute ou de contradiction, pose la question avant de coder.
 
 @docs/cahier-des-charges.md
+@docs/avancement.md : où on en est. Mets-le à jour à chaque étape validée ou décision prise.
 
 ## Façon de travailler
 
@@ -25,5 +26,5 @@ Le cahier des charges fait foi. En cas de doute ou de contradiction, pose la que
 
 ## Commandes
 
-- `uv run pytest` : lance les tests (un hook le fait aussi après chaque fichier modifié)
+- `uv run pytest` : tests (un hook les lance aussi après chaque modification) ; `uv run dbt build --project-dir warehouse --profiles-dir warehouse` : reconstruit et teste la base
 - `collect.py` tourne sur GitHub, dans le dépôt privé : Actions > Collect

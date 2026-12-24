@@ -1,6 +1,6 @@
 # PokéValeur Analytics : cahier des charges
 
-Version du 22/12/2026, validée, complétée le 23/12/2026 (page Qualité, règle 4, étape 2, faits mesurés pour la collecte). Les chiffres marqués ✓ ont été vérifiés le 22/12.
+Version du 22/12/2026, validée, complétée le 23/12/2026 (page Qualité, règle 4, étape 2, faits mesurés pour la collecte) et le 24/12/2026 (noms des sets, tendance à 0). Les chiffres marqués ✓ ont été vérifiés le 22/12.
 
 ## 1. But
 
@@ -32,10 +32,11 @@ Archiver chaque nuit les prix Cardmarket de tous les produits Pokémon, en faire
 | --- | --- | --- |
 | Cardmarket, fichier des prix | 81 950 produits par jour ✓ | Un fichier vers 01 h 45 UTC, mais pas toutes les nuits. Aucun historique : un jour non archivé est perdu |
 | Cardmarket, catalogues | 76 636 cartes et 5 316 scellés ✓ | Donne le numéro du set, pas son nom. Mis à jour vers 09 h 42 UTC le 22/12, donc après les prix |
-| TCGdex | Nom des sets en français | Relie un set à son numéro Cardmarket par ses cartes : 23 sets sur 24 retrouvés dans un essai ✓ |
+| TCGdex | Nom des sets en français, sinon en anglais | Relie un set à son numéro Cardmarket par ses cartes. Nomme 175 des 805 sets Cardmarket, soit 32 % des produits (mesuré le 24/12) ; les autres sont surtout japonais et chinois |
 | Sauvegarde de PokéValeur | Ma collection | Étape 5 seulement |
 
 - Les cartes ont des moyennes sur 1, 7 et 30 jours. **Le scellé n'en a aucune** ✓ : son évolution ne viendra que de mon archive.
+- **Une tendance à 0 veut dire « pas de prix » :** la base la remplace par du vide. C'est le cas des 3 086 cartes qui n'ont qu'un prix holo (mesuré le 23/12).
 - Une carte FR et sa version EN ont le même prix chez Cardmarket. L'état des cartes n'est pas pris en compte.
 - **Cardmarket ne publie pas tous les jours :** 11 jours jamais vus sur 40 dans l'historique de PokéValeur, du 13/11 au 22/12/2026, semaine et week-end (une seule lecture par jour, donc à confirmer). Un jour absent n'est jamais inventé.
 
