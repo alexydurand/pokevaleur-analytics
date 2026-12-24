@@ -1,0 +1,6 @@
+pokevaleur:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: pokevaleur.duckdb # in the folder where dbt is launched, ignored by Git

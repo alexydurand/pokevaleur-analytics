@@ -12,5 +12,6 @@ testpaths = ["tests"]
 
 [dependency-groups]
 dev = [
+    "dbt-oss>=2.0.15",
     "pytest>=9.2.0",
 ]

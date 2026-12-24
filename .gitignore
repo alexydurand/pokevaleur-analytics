@@ -12,3 +12,7 @@ __pycache__/
 # Local settings
 .claude/settings.local.json
 .DS_Store
+
+# dbt
+target/
+logs/

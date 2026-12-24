@@ -1,0 +1,91 @@
+models:
+  - name: stg_prices
+    description: Fichiers de prix de l'archive, colonnes renommées. Une tendance de 0 devient vide.
+
+  - name: stg_products
+    description: Catalogues de l'archive (cartes et scellé), une ligne par produit et par catalogue.
+
+  - name: fct_prices
+    description: Prix publiés par Cardmarket en euros, une ligne par produit et par jour.
+    columns:
+      - name: price_date
+        description: Jour de publication du fichier.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_dates'), field: day}
+      - name: product_id
+        description: Numéro Cardmarket du produit.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_products'), field: product_id}
+      - name: trend
+        description: Prix de tendance. Vide si Cardmarket n'en donne pas, ou si la carte n'existe qu'en holo.
+      - name: low
+        description: Prix de l'offre la moins chère. Souvent fantaisiste quand il y a peu d'offres.
+      - name: avg
+        description: Prix moyen des ventes.
+      - name: avg_1d
+        description: Moyenne sur 1 jour. Toujours vide pour le scellé, comme avg_7d et avg_30d.
+      - name: avg_7d
+        description: Moyenne sur 7 jours.
+      - name: avg_30d
+        description: Moyenne sur 30 jours.
+      - name: trend_holo
+        description: Prix de tendance de la version holo. Les autres colonnes en _holo suivent la même règle.
+
+  - name: dim_products
+    description: Dernière version connue de chaque produit, même s'il a quitté le catalogue.
+    columns:
+      - name: product_id
+        description: Numéro Cardmarket du produit.
+        data_tests: [unique, not_null]
+      - name: name
+        description: Nom anglais donné par Cardmarket. Vide pendant un jour pour un produit tout neuf.
+        data_tests:
+          - not_null:
+              config: {severity: warn}
+      - name: product_type
+        description: card pour une carte, sealed pour tout le reste (scellé, mais aussi pièces et lots).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: [card, sealed]}
+      - name: category
+        description: Catégorie Cardmarket, par exemple Pokémon Booster.
+      - name: set_id
+        description: Numéro Cardmarket du set.
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_sets'), field: set_id}
+      - name: date_added
+        description: Date d'ajout chez Cardmarket. Vide si Cardmarket ne la connaît pas.
+
+  - name: dim_sets
+    description: Sets Cardmarket, avec leur nom TCGdex quand il existe (voir set_names.py).
+    columns:
+      - name: set_id
+        description: Numéro Cardmarket du set.
+        data_tests: [unique, not_null]
+      - name: name
+        description: Nom français, sinon anglais, sinon vide. Un nom ne sert qu'à un seul set.
+        data_tests: [unique]
+      - name: language
+        description: Langue du nom, fr ou en.
+      - name: tcgdex_id
+        description: Identifiant du set chez TCGdex.
+
+  - name: dim_dates
+    description: Un jour du calendrier par ligne. Un jour sans fichier est indiqué, jamais inventé.
+    columns:
+      - name: day
+        description: Jour du calendrier, du premier au dernier jour archivé.
+        data_tests: [unique, not_null]
+      - name: has_prices
+        description: Vrai si un fichier de prix est archivé ce jour-là.
+      - name: has_catalogue
+        description: Vrai si un catalogue est archivé ce jour-là.
+
+  - name: sets_without_name
+    description: Sets que TCGdex ne connaît pas, les plus gros d'abord.

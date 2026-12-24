@@ -1,0 +1,12 @@
+name: pokevaleur
+profile: pokevaleur
+
+vars:
+  data: ../PokeValeurAnalytics-data # from the folder where dbt is launched
+
+models:
+  pokevaleur:
+    +materialized: table
+
+flags:
+  send_anonymous_usage_stats: false
